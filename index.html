@@ -9,7 +9,6 @@
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
 @keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
-@keyframes slideDown{from{opacity:0;max-height:0}to{opacity:1;max-height:2000px}}
 
 .lt{--bg:#f7f7f5;--sf:#ededea;--sf2:#e4e4e0;--tx:#111;--mx:#6b7280;--bd:rgba(0,0,0,.08);--bd2:rgba(0,0,0,.13);--acc:#5b4fcf;--acc-bg:rgba(91,79,207,.1);--ok:#1a7a4a;--ok-bg:rgba(26,122,74,.1);--warn:#b45309;--warn-bg:rgba(180,83,9,.1);--red:#c0392b;--red-bg:rgba(192,57,43,.1)}
 .dk{--bg:#141414;--sf:#1c1c1c;--sf2:#242424;--tx:#f0f0f0;--mx:#777;--bd:rgba(255,255,255,.07);--bd2:rgba(255,255,255,.13);--acc:#a78bfa;--acc-bg:rgba(167,139,250,.12);--ok:#34d399;--ok-bg:rgba(52,211,153,.1);--warn:#fbbf24;--warn-bg:rgba(251,191,36,.1);--red:#ff8a80;--red-bg:rgba(255,138,128,.1)}
@@ -17,13 +16,11 @@ html,body{height:100%;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',He
 #W{min-height:100vh;background:var(--bg);color:var(--tx);transition:background .18s,color .18s}
 .wrap{max-width:960px;margin:0 auto;padding:24px 16px 80px}
 
-/* Header */
 .hdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:28px}
 .hdr-left h1{font-size:20px;font-weight:600;letter-spacing:-.3px}
 .hdr-left p{font-size:13px;color:var(--mx);margin-top:2px}
 .hdr-right{display:flex;gap:8px;align-items:center}
 
-/* Buttons */
 .btn-icon{padding:6px 12px;border-radius:8px;border:1px solid var(--bd2);background:transparent;color:var(--mx);font-size:12px;cursor:pointer;transition:background .12s}
 .btn-icon:hover{background:var(--sf)}
 .btn-pri{padding:8px 16px;border-radius:8px;border:none;background:var(--tx);color:var(--bg);font-size:13px;font-weight:500;cursor:pointer;transition:opacity .12s}
@@ -31,7 +28,6 @@ html,body{height:100%;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',He
 .btn-sm{padding:4px 10px;border-radius:6px;border:1px solid var(--bd2);background:transparent;color:var(--mx);font-size:11px;cursor:pointer;transition:background .12s}
 .btn-sm:hover{background:var(--sf)}
 
-/* Stats row */
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:24px}
 @media(max-width:600px){.stats{grid-template-columns:1fr 1fr}}
 .stat-card{background:var(--sf);border-radius:12px;padding:14px 16px}
@@ -39,11 +35,9 @@ html,body{height:100%;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',He
 .stat-val{font-size:24px;font-weight:600;letter-spacing:-.5px}
 .stat-sub{font-size:11px;color:var(--mx);margin-top:2px}
 
-/* Section */
 .section-hdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
 .section-title{font-size:13px;font-weight:600;color:var(--mx);text-transform:uppercase;letter-spacing:.5px}
 
-/* Client cards */
 .clients-grid{display:grid;gap:12px}
 .client-card{background:var(--bg);border:1px solid var(--bd);border-radius:14px;overflow:hidden;animation:fadeIn .2s ease}
 .client-head{display:flex;align-items:center;justify-content:space-between;padding:16px 18px;cursor:pointer;user-select:none}
@@ -56,7 +50,6 @@ html,body{height:100%;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',He
 .chevron{color:var(--mx);font-size:12px;transition:transform .2s}
 .chevron.open{transform:rotate(180deg)}
 
-/* Pills */
 .pill-row{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
 .pill{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:999px;font-size:11px;font-weight:500}
 .pill-acc{background:var(--acc-bg);color:var(--acc)}
@@ -65,28 +58,24 @@ html,body{height:100%;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',He
 .pill-red{background:var(--red-bg);color:var(--red)}
 .pill-neu{background:var(--sf2);color:var(--mx)}
 
-/* Client body */
 .client-body{border-top:1px solid var(--bd);animation:fadeIn .18s ease}
-.body-tabs{display:flex;gap:2px;padding:12px 18px 0;border-bottom:1px solid var(--bd)}
-.btab{padding:6px 12px;border:none;background:transparent;border-radius:8px 8px 0 0;font-size:12px;color:var(--mx);cursor:pointer;font-family:inherit}
+.body-tabs{display:flex;gap:2px;padding:12px 18px 0;border-bottom:1px solid var(--bd);overflow-x:auto}
+.btab{padding:6px 12px;border:none;background:transparent;border-radius:8px 8px 0 0;font-size:12px;color:var(--mx);cursor:pointer;font-family:inherit;white-space:nowrap}
 .btab.on{background:var(--sf);color:var(--tx);font-weight:500}
 .body-panel{padding:16px 18px;display:none}
 .body-panel.on{display:block}
 
-/* Info grid */
 .info-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
 @media(max-width:500px){.info-grid{grid-template-columns:1fr}}
 .info-block{background:var(--sf);border-radius:10px;padding:12px 14px}
 .info-label{font-size:10px;color:var(--mx);text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px}
 .info-val{font-size:13px;font-weight:500;line-height:1.4}
 
-/* Avatars */
 .avatar-list{display:grid;gap:8px;margin-bottom:14px}
 .avatar-item{background:var(--sf);border-radius:10px;padding:12px 14px}
 .avatar-name{font-size:13px;font-weight:600;margin-bottom:4px}
 .avatar-detail{font-size:12px;color:var(--mx);line-height:1.5}
 
-/* Angles */
 .angle-list{display:grid;gap:8px}
 .angle-item{background:var(--sf);border-radius:10px;padding:12px 14px}
 .angle-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;margin-bottom:6px}
@@ -94,7 +83,44 @@ html,body{height:100%;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',He
 .angle-detail{font-size:12px;color:var(--mx);line-height:1.5}
 .angle-tags{display:flex;gap:5px;flex-wrap:wrap;margin-top:8px}
 
-/* Copy session starter */
+/* Copy reader */
+.copy-filters{display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap}
+.copy-filter{padding:4px 12px;border-radius:999px;border:1px solid var(--bd2);background:transparent;font-size:11px;color:var(--mx);cursor:pointer;font-family:inherit;transition:all .12s}
+.copy-filter.on{background:var(--tx);color:var(--bg);border-color:var(--tx)}
+.copy-list{display:grid;gap:8px}
+.copy-item{background:var(--sf);border-radius:10px;overflow:hidden}
+.copy-item-head{display:flex;align-items:center;justify-content:space-between;padding:12px 14px;cursor:pointer;gap:10px}
+.copy-item-head:hover{background:var(--sf2)}
+.copy-item-left{display:flex;align-items:center;gap:10px;min-width:0}
+.copy-type-badge{padding:3px 8px;border-radius:6px;font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.4px;flex-shrink:0}
+.badge-ad{background:var(--acc-bg);color:var(--acc)}
+.badge-advertorial{background:var(--ok-bg);color:var(--ok)}
+.badge-vsl{background:var(--warn-bg);color:var(--warn)}
+.copy-item-title{font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.copy-item-meta{font-size:11px;color:var(--mx);margin-top:2px}
+.copy-item-right{display:flex;align-items:center;gap:8px;flex-shrink:0}
+.copy-chevron{color:var(--mx);font-size:11px;transition:transform .18s}
+.copy-chevron.open{transform:rotate(180deg)}
+
+/* Reader */
+.copy-reader{border-top:1px solid var(--bd);padding:20px 24px;background:var(--bg)}
+.reader-content{max-width:640px;font-size:14px;line-height:1.75;color:var(--tx)}
+.reader-content h1{font-size:18px;font-weight:700;margin:0 0 8px;line-height:1.3}
+.reader-content h2{font-size:15px;font-weight:600;margin:20px 0 8px;color:var(--tx)}
+.reader-content h3{font-size:13px;font-weight:600;margin:18px 0 6px;color:var(--mx);text-transform:uppercase;letter-spacing:.4px}
+.reader-content p{margin-bottom:12px}
+.reader-content p:last-child{margin-bottom:0}
+.reader-content strong{font-weight:600}
+.reader-content em{font-style:italic;color:var(--mx)}
+.reader-content hr{border:none;border-top:1px solid var(--bd);margin:20px 0}
+.reader-content blockquote{border-left:3px solid var(--acc);padding:8px 14px;margin:12px 0;color:var(--mx);font-size:13px;background:var(--sf);border-radius:0 8px 8px 0}
+.reader-content .table-wrap{overflow-x:auto;margin:12px 0}
+.reader-content table{width:100%;border-collapse:collapse;font-size:12px}
+.reader-content th{text-align:left;padding:6px 10px;border-bottom:1px solid var(--bd2);color:var(--mx);font-weight:600}
+.reader-content td{padding:6px 10px;border-bottom:1px solid var(--bd)}
+.reader-meta{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px;padding-bottom:16px;border-bottom:1px solid var(--bd)}
+
+/* Session */
 .session-box{background:var(--sf);border-radius:10px;padding:16px}
 .session-label{font-size:11px;color:var(--mx);text-transform:uppercase;letter-spacing:.5px;margin-bottom:10px}
 .prompt-output{background:var(--bg);border:1px solid var(--bd2);border-radius:8px;padding:12px 14px;font-size:12px;line-height:1.7;color:var(--tx);font-family:inherit;white-space:pre-wrap;word-break:break-word;margin-bottom:10px}
@@ -103,14 +129,6 @@ html,body{height:100%;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',He
 .session-controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .sel{background:var(--sf2);color:var(--tx);border:1px solid var(--bd2);border-radius:7px;padding:5px 10px;font-size:12px;font-family:inherit;cursor:pointer}
 
-/* Archive */
-.archive-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-@media(max-width:500px){.archive-grid{grid-template-columns:1fr}}
-.archive-card{background:var(--sf);border-radius:10px;padding:12px 14px;text-align:center}
-.archive-num{font-size:28px;font-weight:600;letter-spacing:-.5px;margin-bottom:2px}
-.archive-type{font-size:11px;color:var(--mx)}
-
-/* Add client modal */
 .overlay{position:fixed;inset:0;background:rgba(0,0,0,.4);display:flex;align-items:center;justify-content:center;z-index:100;padding:16px;opacity:0;pointer-events:none;transition:opacity .18s}
 .overlay.show{opacity:1;pointer-events:all}
 .modal{background:var(--bg);border:1px solid var(--bd2);border-radius:16px;padding:24px;width:100%;max-width:460px;animation:fadeIn .2s ease}
@@ -126,7 +144,6 @@ html,body{height:100%;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',He
 <div id="W" class="lt">
 <div class="wrap">
 
-  <!-- Header -->
   <div class="hdr">
     <div class="hdr-left">
       <h1>Client Dashboard</h1>
@@ -138,68 +155,487 @@ html,body{height:100%;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',He
     </div>
   </div>
 
-  <!-- Stats -->
   <div class="stats">
-    <div class="stat-card">
-      <div class="stat-label">Clients</div>
-      <div class="stat-val" id="st-clients">0</div>
-      <div class="stat-sub">active</div>
-    </div>
-    <div class="stat-card">
-      <div class="stat-label">Angles</div>
-      <div class="stat-val" id="st-angles">0</div>
-      <div class="stat-sub">across all clients</div>
-    </div>
-    <div class="stat-card">
-      <div class="stat-label">Executed</div>
-      <div class="stat-val" id="st-executed">0</div>
-      <div class="stat-sub">angles with copy</div>
-    </div>
-    <div class="stat-card">
-      <div class="stat-label">Copy Pieces</div>
-      <div class="stat-val" id="st-copy">0</div>
-      <div class="stat-sub">ads · vsls · advertorials</div>
-    </div>
+    <div class="stat-card"><div class="stat-label">Clients</div><div class="stat-val" id="st-clients">0</div><div class="stat-sub">active</div></div>
+    <div class="stat-card"><div class="stat-label">Angles</div><div class="stat-val" id="st-angles">0</div><div class="stat-sub">across all clients</div></div>
+    <div class="stat-card"><div class="stat-label">Executed</div><div class="stat-val" id="st-executed">0</div><div class="stat-sub">angles with copy</div></div>
+    <div class="stat-card"><div class="stat-label">Copy Pieces</div><div class="stat-val" id="st-copy">0</div><div class="stat-sub">ads · vsls · advertorials</div></div>
   </div>
 
-  <!-- Clients -->
-  <div class="section-hdr">
-    <span class="section-title">Clients</span>
-  </div>
+  <div class="section-hdr"><span class="section-title">Clients</span></div>
   <div class="clients-grid" id="clientsGrid"></div>
 
 </div>
 </div>
 
-<!-- Add Client Modal -->
 <div class="overlay" id="overlay" onclick="closeModalOutside(event)">
   <div class="modal">
     <h2>Add New Client</h2>
-    <div class="form-group">
-      <label class="form-label">Client Name</label>
-      <input class="inp" id="nc-name" placeholder="e.g. Jane Smith — Coaching" />
-    </div>
-    <div class="form-group">
-      <label class="form-label">Business / Offer</label>
-      <input class="inp" id="nc-biz" placeholder="e.g. 1:1 health coaching for busy professionals" />
-    </div>
-    <div class="form-group">
-      <label class="form-label">Status</label>
-      <select class="inp" id="nc-status">
-        <option value="active">Active</option>
-        <option value="research">Research phase</option>
-        <option value="paused">Paused</option>
-      </select>
-    </div>
-    <div class="modal-footer">
-      <button class="btn-icon" onclick="closeModal()">Cancel</button>
-      <button class="btn-pri" onclick="addClient()">Add Client</button>
-    </div>
+    <div class="form-group"><label class="form-label">Client Name</label><input class="inp" id="nc-name" placeholder="e.g. Jane Smith — Coaching" /></div>
+    <div class="form-group"><label class="form-label">Business / Offer</label><input class="inp" id="nc-biz" placeholder="e.g. 1:1 health coaching for busy professionals" /></div>
+    <div class="form-group"><label class="form-label">Status</label><select class="inp" id="nc-status"><option value="active">Active</option><option value="research">Research phase</option><option value="paused">Paused</option></select></div>
+    <div class="modal-footer"><button class="btn-icon" onclick="closeModal()">Cancel</button><button class="btn-pri" onclick="addClient()">Add Client</button></div>
   </div>
 </div>
 
 <script>
-// ── Data ───────────────────────────────────────────────────────────────────
+// ── Copy content ────────────────────────────────────────────────────────────
+
+const COPY_PIECES = {
+  ruth: [
+    {
+      id: 'ad001',
+      type: 'ad',
+      title: 'Ad 001 — "I Scratched Until I Bled"',
+      angle: 3,
+      avatar: 'Avatar 1 — Eczema Sufferer',
+      platform: 'Facebook',
+      status: 'draft',
+      awareness: 'Problem Aware',
+      content: `# Ad 001 — Eczema Avatar — "I Scratched Until I Bled"
+
+---
+
+It was 3am.
+
+I was sitting on the bathroom floor, skin broken, hands still moving.
+
+I'd seen my GP. I'd been referred to a dermatologist — waited four months. Walked out with the same prescription I already had.
+
+The tests kept coming back normal.
+
+My skin did not look normal.
+
+If you've been living with eczema for years — trying everything, hearing "there's nothing more we can do" — I want you to know something:
+
+**The NHS allergy test misses most of what your body is actually reacting to.**
+
+It only detects one type of allergic response. Which means you can be clearly, visibly reacting to something and still be told you're fine.
+
+That's not in your head. That's a gap in the test.
+
+Ruth Pottinger is a Naturopath and NAET Allergy Elimination Practitioner. She uses a different method — one that identifies what your nervous system is actually responding to, then reprograms the response at the root.
+
+No drugs. No injections. No permanent avoidance list.
+
+*"The rash on my face looked as if I had been scalded. I was under the dermatologist but none of it helped at all. After NAET treatments the problem cleared."* — Susan, Surrey
+
+*"I've had eczema for 10 years and tried everything. Finally NAET is the only thing that works."* — Reddit
+
+There's a free 30-minute Health Review call. No commitment. Just a conversation to see if this is the right next step.
+
+If you've tried everything — **this is what you haven't tried yet.**
+
+👉 Book your free Health Review → [link]
+
+---
+
+## Notes
+
+- Strong testimonial pairing: Susan (face rash) + Reddit (10 years)
+- NHS failure angle is the core hook — validates the reader's experience
+- CTA is low commitment — free call, no pressure`
+    },
+    {
+      id: 'fb-angle3',
+      type: 'ad',
+      title: 'Facebook Ad — Angle 3: "I Scratched Until I Bled. Then This Happened."',
+      angle: 3,
+      avatar: 'Avatar 1 — Eczema Sufferer',
+      platform: 'Facebook',
+      status: 'draft',
+      awareness: 'Problem Aware',
+      content: `# Facebook Ad — Angle 3
+
+## Headline
+
+After Years of Creams, Steroids, and Broken Sleep — She Finally Found What Was Actually Causing It
+
+## Description
+
+Free 30-min Health Review with Ruth Pottinger — NAET Allergy Elimination Practitioner. Non-invasive. Drug-free. No commitment.
+
+---
+
+## Primary Text
+
+It's 3am. You're awake again.
+
+Not because you chose to be. Because the itching woke you — the same way it did last night, and the night before that.
+
+You've told yourself not to scratch. You know what happens when you scratch. But at 3am, after weeks of broken sleep, knowing and doing are very different things.
+
+So you scratch. And then you can't stop. And then there's blood on the sheets again.
+
+---
+
+If you're living with eczema, you don't need me to paint that picture any darker. You know it.
+
+You know the creams that worked for a week and then stopped. The steroid tablets that cleared it just long enough to give you hope, then let it come roaring back. The dermatologist who looked at your skin for four minutes and wrote you a prescription you'd already tried.
+
+You know what it's like to cover up in summer. To catch someone's eyes going to your arms in a meeting. To be told — directly or indirectly — that it might be stress, or diet, or that some people just have sensitive skin.
+
+You know what it's like to have done everything right and still be here, in the middle of the night, scratching.
+
+---
+
+Susan came to Ruth after her face had broken out so severely she said it looked like she'd been scalded.
+
+She'd been through the NHS process. Dermatologist. Steroids. Prescribed ointments. The full journey.
+
+Her skin cleared after treatment with Ruth. A sun allergy she'd lived with for years was treated at the same time.
+
+*"After many years of searching for help, I have finally found it."*
+
+---
+
+Here's what most eczema treatments have in common:
+
+They treat the skin.
+
+The problem is, the skin isn't where this starts.
+
+Eczema — in many cases — is a symptom of something happening one level deeper: your nervous system has been given the wrong signal. It's identified a substance (a food, a fabric, an environmental trigger, something in the air) as a threat, and it's responding accordingly. The skin is just where that response shows up.
+
+Steroid creams suppress the response. They don't correct the signal.
+
+Ruth uses a technique called NAET — Nambudripad's Allergy Elimination Technique — that works at the level of the nervous system itself. Using kinesiology, she identifies exactly what your body is reacting to. Then, through acupressure applied to specific points along the spine, she effectively resets the response. Your body stops treating the substance as a threat.
+
+No drugs. No injections. Non-invasive. No side effects.
+
+---
+
+If you're sceptical — that's the right response.
+
+Most people who come to Ruth have already spent years and real money on treatments that didn't work. The last thing they need is another thing to try that leads nowhere.
+
+What tends to change their mind is reading about someone who had exactly their history.
+
+Like the woman on Reddit who had lived with eczema for 10 years. Tried everything. More than 25 sessions with NAET — she was honest about that, it wasn't a quick fix. But her eczema was clearing for the first time.
+
+*"Finally, NAET is the only thing that works."*
+
+Or KH, who developed eczema suddenly in adulthood after the NHS offered nothing useful. After treatment and targeted supplements from Ruth: *"The problem has now all but gone."*
+
+---
+
+Ruth isn't going to promise you a miracle or tell you this works for everyone.
+
+What she will tell you is that your nervous system learned to react this way — and what's learned can be unlearned.
+
+If you've been told your tests are normal while your skin tells a completely different story, there may be a reason conventional testing missed it. Non-IgE-mediated reactions — the kind NAET addresses — don't show up on standard NHS allergy panels. That's not a failure on your part. It's a gap in what those tests are designed to detect.
+
+---
+
+Ruth offers a free 30-minute Health Review — no obligation, no hard sell. Just an honest conversation about what you've been dealing with, what you've already tried, and whether NAET is likely to help.
+
+If it's not the right fit, she'll tell you.
+
+👉 Book your free Health Review: [LINK]`
+    },
+    {
+      id: 'fb-angle6',
+      type: 'ad',
+      title: 'Facebook Ad — Angle 6: "What Would You Eat If Food Wasn\'t Something to Fear?"',
+      angle: 6,
+      avatar: 'Avatar 2 — Food Allergy Prisoner',
+      platform: 'Facebook',
+      status: 'draft',
+      awareness: 'Problem Aware',
+      content: `# Facebook Ad — Angle 6
+
+## Headline
+
+What Would You Eat If Food Wasn't Something to Fear?
+
+## Description
+
+Free 30-min Health Review with Ruth Pottinger — NAET Allergy Elimination Practitioner. No commitment. No pressure.
+
+---
+
+## Primary Text
+
+Think about the last meal you ate without worrying.
+
+Not calculating. Not interrogating a menu. Not quietly cross-referencing ingredients while everyone else just... ordered.
+
+Can you remember it?
+
+---
+
+If you're reading this, your list of safe foods probably isn't getting longer. It's getting shorter.
+
+A new reaction here. An unexpected flare-up there. Foods you used to eat without thinking — now on the banned list.
+
+You've started declining dinner invitations. You've stopped going to certain restaurants. You've eaten something at a friend's house and spent the next three days recovering.
+
+And somewhere in the back of your mind, a thought you try not to give too much attention:
+
+*What if this is just how it's going to be now?*
+
+---
+
+I want to tell you about Filomena.
+
+She had long-term food sensitivities. She'd done the elimination diets. The FODMAP protocols. She'd accepted, somewhere along the way, that certain foods just weren't for her anymore.
+
+After working with Ruth Pottinger — a Naturopath and NAET Allergy Elimination Practitioner — she eats those foods again. No reaction. No recovery period. No fear.
+
+*"Transformed me into a different person,"* is how she described it.
+
+---
+
+Here's what most people managing food sensitivities don't know:
+
+Your body isn't actually allergic to food.
+
+It's responding to a miscommunication in your nervous system — a signal that got scrambled somewhere along the way and told your immune response that a completely harmless substance is a threat.
+
+Most treatments try to manage that response. Suppress it. Work around it.
+
+NAET does something different. Using kinesiology (muscle response testing), Ruth identifies exactly what your nervous system is reacting to — and reprograms the response at the source. Acupressure to specific spinal nerve points effectively resets the signal. Your body stops treating the substance as a threat.
+
+No drugs. No injections. No permanent avoidance lists.
+
+---
+
+If that sounds like it deserves a sceptical raised eyebrow — fair enough.
+
+David was 70 years old and had lived with dairy intolerance his whole adult life. IBS-type symptoms. Reading every food label. Quizzing every waiter. He'd accepted it as just part of how he lived.
+
+He doesn't do any of that anymore. Yoghurt. Cheese. Butter. Milk. No labels, no questions, no symptoms.
+
+*"I can't fully understand the science behind it, but it's significantly improved my health."*
+
+---
+
+So — what would you eat if food wasn't something to fear?
+
+Not a rhetorical question. Think about it for a second.
+
+The restaurant you stopped going to. The dish you used to love. The dinner table you could just sit at — without a plan, without a backup, without quietly running the risk assessment in your head.
+
+That version of you isn't gone. Your body isn't broken. It may just need the right signal reset.
+
+---
+
+Ruth offers a free 30-minute Health Review — no commitment, no pressure. Just an honest conversation about what you're experiencing and whether NAET could be the right fit for you.
+
+👉 Book your free Health Review: [LINK]`
+    },
+    {
+      id: 'adv-angle3',
+      type: 'advertorial',
+      title: 'Advertorial — Angle 3: "I Scratched Until I Bled. Then This Happened."',
+      angle: 3,
+      avatar: 'Avatar 1 — Eczema Sufferer',
+      platform: 'Native / Sponsored',
+      status: 'draft',
+      awareness: 'Problem Aware',
+      content: `# Advertorial — Angle 3
+
+## Headline
+
+The Eczema Treatment Her NHS Doctor Never Mentioned — And Why It Worked When Nothing Else Did
+
+## Deck
+
+For twelve years, she tried every cream, every specialist, every elimination diet. Her skin kept breaking out. Then she discovered a treatment that didn't target her skin at all.
+
+---
+
+## Body Copy
+
+The night it got bad enough to do something different, she was sitting on the bathroom floor at 3am with blood under her fingernails.
+
+She'd told herself she wouldn't scratch. She knew what happened when she scratched. But eczema doesn't care what you've decided in daylight hours. At 3am, after weeks of broken sleep and skin that felt like it was on fire, the gap between knowing and doing closes completely.
+
+That was the night she started looking for something — anything — she hadn't tried yet.
+
+---
+
+### "I'd Done Everything Right"
+
+By that point, she had a history that will be familiar to a lot of people reading this.
+
+She'd been to her GP. She'd been referred to a dermatologist. She'd been prescribed steroid creams — first the mild ones, then the stronger ones when those stopped working. She'd tried dietary changes. She'd read everything she could find about gut health, histamine intolerance, and leaky gut. She'd spent money she didn't really have on supplements her body seemed to ignore.
+
+Each time, there was a brief window of hope. The creams would calm things down for a week or two. The diet would seem to make a difference. And then the eczema would come back, often worse than before.
+
+*"I genuinely thought I was doing something wrong,"* she said later. *"That if I just found the right combination, or tried harder, or was more disciplined — it would clear. I blamed myself for a long time."*
+
+What nobody had told her — what the NHS panel tests are simply not designed to detect — is that most intolerances and sensitivities that drive eczema are non-IgE-mediated. Standard allergy testing looks for a specific antibody response. If that response isn't present, the test comes back negative and you're told you don't have an allergy.
+
+You're not imagining it. The test is just looking in the wrong place.
+
+---
+
+### The Treatment That Works at the Source
+
+NAET — Nambudripad's Allergy Elimination Technique — was developed in 1983 by Dr Devi Nambudripad, a doctor and acupuncturist in California who accidentally discovered that holding an allergen in contact with the body during acupressure could eliminate the allergic response entirely.
+
+The principle is this: what we call an allergy or sensitivity is, at its root, a miscommunication in the nervous system. The body has identified a harmless substance — a food, a fabric, a pollen, something in the environment — as a threat, and it responds accordingly. The skin reaction isn't the problem. It's the alarm signal for a problem that started somewhere deeper.
+
+Most treatments suppress the alarm. NAET finds the faulty wire and corrects it.
+
+Ruth Pottinger is a Naturopath and NAET Practitioner based in the UK, trained at the College of Naturopathic Medicine in London. She knows the patient journey intimately — not just because she has spent years treating it, but because she lived it herself. Chronic fatigue, exhaustion, conventional medicine offering nothing that lasted. NAET resolved it. She retrained as a naturopath and has been practising ever since.
+
+In a session with Ruth, she uses kinesiology — muscle response testing — to identify exactly which substances the nervous system is flagging. The client holds an energetic sample of the relevant allergen while Ruth applies acupressure to specific points along the spine. Over the following 25 hours, as the client avoids the treated substance, the nervous system accepts the new signal. The body stops treating that substance as a threat.
+
+No needles. No injections. No medication. Non-invasive and, patients consistently report, surprisingly relaxing.
+
+---
+
+### What Patients Say
+
+Susan had lived with a severe facial rash for years — she described it as looking like she'd been scalded. After working through NHS channels, including a full dermatology referral and multiple rounds of steroids, her skin had not cleared. After NAET treatment with Ruth, it did. A sun allergy she'd carried for many years was treated in the same process.
+
+*"After many years of searching for help, I have finally found it."*
+
+KH developed eczema suddenly as an adult. The NHS offered little beyond the standard prescription. After a course of treatment with Ruth, combined with targeted nutritional support, the problem *"has now all but gone."*
+
+Margaret, from Bromley, described the experience as *"relaxing, encouraging and enjoyable"* — an unusual set of words for a medical treatment, but one that captures something important about how Ruth works. She doesn't rush. She listens. She takes the full history.
+
+For patients who've spent years feeling dismissed or handed yet another prescription, that alone can feel like something.
+
+---
+
+### "I Persevered. I'm Glad I Did."
+
+It would be dishonest not to mention that NAET is rarely a single-session solution. Most patients see meaningful progress across a course of treatments. One patient on Reddit, who had suffered from eczema for over a decade and tried everything conventional medicine and alternative health had to offer, documented more than 25 sessions before seeing her skin clear consistently.
+
+*"Finally, NAET is the only thing that works."*
+
+That's not a miracle story. It's a persistence story. And for people who have already spent years on approaches that offered nothing, the distinction matters less than it might seem.
+
+---
+
+### Is NAET Right for You?
+
+NAET works across the full spectrum of allergies and sensitivities — food, environmental, chemical, seasonal. It isn't limited to IgE-mediated reactions, which means it addresses the cases that conventional testing consistently misses.
+
+It's particularly well suited to people who have followed the NHS process and been told their tests are normal — while their skin, their gut, or their immune system tells a completely different story.
+
+Ruth offers a free 30-minute Health Review for anyone who wants to understand whether NAET could help their specific situation. It's a conversation, not a commitment. She'll ask about your history, what you've tried, and what you're dealing with now — and give you an honest assessment of whether treatment is likely to help.
+
+If it's not the right fit, she'll tell you.
+
+**Book your free 30-minute Health Review with Ruth: [LINK]**
+
+---
+
+*Ruth Pottinger is a qualified Naturopath (ND), NAET Practitioner, and Dip Hom. She trained at the College of Naturopathic Medicine, London.*`
+    },
+    {
+      id: 'adv-angle5',
+      type: 'advertorial',
+      title: 'Advertorial — Angle 5: "She Was the Patient First"',
+      angle: 5,
+      avatar: 'All Avatars (strongest: Avatar 3 — Reluctant Sceptic)',
+      platform: 'Native / Sponsored / Email',
+      status: 'draft',
+      awareness: 'Problem Aware',
+      content: `# Advertorial — Angle 5
+
+## Headline
+
+I Spent Years Exhausted, Dismissed, and Getting Worse. Then I Found the Treatment I Now Use on My Patients.
+
+## Deck
+
+Ruth Pottinger is a qualified Naturopath and NAET Allergy Elimination Practitioner. But before she was the practitioner, she was the patient — the one sitting in a GP's office being told her results were normal, wondering why her body felt anything but.
+
+---
+
+## Body Copy
+
+I want to tell you something I don't always lead with.
+
+Before I was a naturopath, before I trained in NAET, before I had a practice and patients and years of results — I was the person sitting in your chair.
+
+Not with allergies, as it happens. With exhaustion so deep it had become my baseline. A fatigue that conventional medicine kept failing to explain, let alone fix. A body that felt like it was running on a flat battery, no matter how much I slept, how carefully I ate, or how many tests came back within normal range.
+
+I know what it's like to be told you're fine when you know you're not. I know what it's like to do everything right and keep feeling wrong. And I know what it's like to eventually stop expecting medicine to have the answer — because it's told you enough times that it doesn't.
+
+---
+
+### What Conventional Medicine Kept Missing
+
+The tests, in my case, were clear. Unremarkable, the letters said. No deficiencies, no markers, nothing flagged.
+
+And yet I was exhausted in a way that sleep didn't touch. My concentration was poor. My energy was something I managed carefully, rationed out over the day, because I knew there wasn't enough of it to waste.
+
+I tried the things you're supposed to try. I adjusted my diet. I rested more. I took the supplements the internet suggested and the ones my GP shrugged about. Some made small differences. None of them made the difference.
+
+The frustrating thing — and perhaps you recognise this — is that being told nothing is wrong doesn't make you feel better. It just means you're suffering without an explanation.
+
+---
+
+### The Treatment I Nearly Dismissed
+
+A colleague mentioned NAET. I'll be honest: my first response was scepticism.
+
+I was training in naturopathy at the time, learning to think about the body differently than conventional medicine does — but NAET still sounded, at first pass, like the kind of thing I'd want to see some evidence for before taking seriously.
+
+The premise, as I understood it then: that allergies and sensitivities are caused by a miscommunication in the nervous system, and that you can correct that miscommunication using acupressure applied to specific points along the spine — while the patient holds an energetic sample of the substance their body is reacting to.
+
+I turned it over in my mind for a while. Then I decided that my fatigue was stubborn enough, and my options narrow enough, to try something I didn't fully understand.
+
+---
+
+### What Happened
+
+It didn't work overnight. I want to be clear about that because I think honesty matters more than a clean story.
+
+But across a course of treatment, something shifted. My energy began to return — not dramatically, not all at once, but steadily. My concentration improved. The flatness lifted. I started sleeping in a way that actually felt restorative.
+
+The mechanism, as I've come to understand it through both experience and study: the body is a communication system, and sometimes the signals get scrambled. What NAET does — and what I've watched it do hundreds of times since — is find the scrambled signal and correct it. Not mask it. Not manage it. Correct it.
+
+I retrained. I became a NAET practitioner. And I have spent the years since watching the same thing happen for my patients that happened for me.
+
+---
+
+### What I See in My Practice
+
+The patients who come to me have usually been through the system already.
+
+Susan's face had broken out in a rash so severe she described it as looking like she'd been scalded. She'd seen a dermatologist. She'd done the steroids. Nothing had held. After treatment with me, her skin cleared. A sun allergy she'd lived with for years was addressed in the same process. *"After many years of searching for help, I have finally found it."*
+
+Filomena had lived with long-term food sensitivities that had narrowed her life considerably — the foods she could eat, the places she could go, the version of herself she felt able to be. After working together, she eats those foods freely. She described herself as transformed into a different person.
+
+David was 70 and deeply sceptical. Dairy intolerance causing IBS-type symptoms his whole adult life. He told me plainly that he didn't understand the science behind what we were doing — but that it had significantly improved his health, and he no longer reads food labels or quizzes waiters.
+
+Each of them, in different ways, had been where I was. Each of them had exhausted what conventional medicine could offer. Each of them found something different here.
+
+---
+
+### Why I'm Telling You This
+
+I don't share my own story to make the practice about me. I share it because I think it matters that the person treating you has been through something similar.
+
+I didn't come to NAET because I believed in it. I came to it because nothing else was working, and I was willing to try something I didn't fully understand. That's exactly where most of my patients are when they find me.
+
+The difference between me and the treatments that came before isn't that I'm more committed, or more knowledgeable about your specific condition. It's that NAET addresses something those treatments don't touch: the underlying signal that's telling your body to react.
+
+You're not imagining it. Your body isn't broken. It has learned to respond to something as a threat — and what's learned can be unlearned.
+
+---
+
+### If Any of This Sounds Familiar
+
+I offer a free 30-minute Health Review to anyone who wants to talk through their situation honestly — what they've tried, what hasn't worked, and whether NAET is likely to help them.
+
+I won't tell you it works for everyone. What I will tell you is that if you've been through the conventional medicine route and come out the other side without answers, there may be a reason for that — and there may be a different conversation worth having.
+
+That conversation starts with a free call. No obligation, no pressure.
+
+**Book your free 30-minute Health Review with Ruth: [LINK]**`
+    }
+  ]
+};
+
+// ── Client data ─────────────────────────────────────────────────────────────
 const CLIENTS = [
   {
     id: 'ruth',
@@ -211,35 +647,14 @@ const CLIENTS = [
     cta: 'Book a free 30-minute Health Review call',
     vaultPath: 'Clients/Ruth Pottinger - NAET',
     avatars: [
-      {
-        name: 'Avatar 1 — The Eczema Sufferer Who\'s Tried Everything',
-        age: '35–65, skews female',
-        awareness: 'Solution Aware / Problem Aware',
-        trigger: 'Testimonial from someone with their exact condition who also failed conventional medicine',
-        aspiration: 'The version of themselves before the eczema — comfortable in their skin, sleeping through the night',
-        bestAngles: [3, 1]
-      },
-      {
-        name: 'Avatar 2 — The Multi-Food Allergy Prisoner',
-        age: '25–50, mixed gender, female skew',
-        awareness: 'Problem Aware to Solution Aware',
-        trigger: 'Reading a post from someone with same sensitivities who can now eat freely',
-        aspiration: 'The person who can eat at a restaurant without interrogating the waiter',
-        bestAngles: [4, 6]
-      },
-      {
-        name: 'Avatar 3 — The Reluctant Sceptic',
-        age: '55–75, mixed gender',
-        awareness: 'Problem Aware',
-        trigger: 'Personal referral from someone they trust; testimonial from demographically similar sceptic',
-        aspiration: 'Eat without anxiety, socialise freely, not read labels in restaurants',
-        bestAngles: [7, 5]
-      }
+      { name: 'Avatar 1 — The Eczema Sufferer Who\'s Tried Everything', age: '35–65, skews female', awareness: 'Solution Aware / Problem Aware', trigger: 'Testimonial from someone with their exact condition who also failed conventional medicine', aspiration: 'The version of themselves before the eczema — comfortable in their skin, sleeping through the night', bestAngles: [3, 1] },
+      { name: 'Avatar 2 — The Multi-Food Allergy Prisoner', age: '25–50, mixed gender, female skew', awareness: 'Problem Aware to Solution Aware', trigger: 'Reading a post from someone with same sensitivities who can now eat freely', aspiration: 'The person who can eat at a restaurant without interrogating the waiter', bestAngles: [4, 6] },
+      { name: 'Avatar 3 — The Reluctant Sceptic', age: '55–75, mixed gender', awareness: 'Problem Aware', trigger: 'Personal referral from someone they trust; testimonial from demographically similar sceptic', aspiration: 'Eat without anxiety, socialise freely, not read labels in restaurants', bestAngles: [7, 5] }
     ],
     angles: [
       { num: 1, title: 'The NHS Said Nothing Was Wrong', avatar: 'Avatar 1 + 2', awareness: 'Problem Aware', driver: 'Anger and relief', executed: false },
       { num: 2, title: 'Your Nervous System Has a Bug — Here\'s How to Reboot It', avatar: 'Avatar 2', awareness: 'Solution Aware', driver: 'Curiosity and hope', executed: false },
-      { num: 3, title: 'I Scratched Until I Bled. Then This Happened.', avatar: 'Avatar 1', awareness: 'Problem Aware', driver: 'Shared suffering → hope', executed: true, files: ['FB-Angle3-Eczema-Avatar1', 'Advertorial-Angle3-Eczema-Avatar1'] },
+      { num: 3, title: 'I Scratched Until I Bled. Then This Happened.', avatar: 'Avatar 1', awareness: 'Problem Aware', driver: 'Shared suffering → hope', executed: true, files: ['Ad 001', 'FB-Angle3-Eczema-Avatar1', 'Advertorial-Angle3-Eczema-Avatar1'] },
       { num: 4, title: 'I Was Told I\'d Have to Avoid Gluten Forever. I Don\'t Anymore.', avatar: 'Avatar 2', awareness: 'Solution Aware → Product Aware', driver: 'Hope and disbelief', executed: false },
       { num: 5, title: 'Ruth\'s Story — She Was the Patient First', avatar: 'All avatars', awareness: 'Problem Aware', driver: 'Trust', executed: true, files: ['Advertorial-Angle5-RuthsStory-AllAvatars'] },
       { num: 6, title: 'What Would You Eat If Food Wasn\'t Something to Fear?', avatar: 'Avatar 2', awareness: 'Problem Aware', driver: 'Identity and grief', executed: true, files: ['FB-Angle6-FoodAllergies-Avatar2'] },
@@ -249,7 +664,7 @@ const CLIENTS = [
   }
 ];
 
-// ── Theme ──────────────────────────────────────────────────────────────────
+// ── Theme ────────────────────────────────────────────────────────────────────
 let dark = localStorage.getItem('theme') === 'dk';
 function applyTheme() {
   document.getElementById('W').className = dark ? 'dk' : 'lt';
@@ -258,11 +673,73 @@ function applyTheme() {
 function toggleTheme() { dark = !dark; localStorage.setItem('theme', dark ? 'dk' : 'lt'); applyTheme(); }
 applyTheme();
 
-// ── Date ──────────────────────────────────────────────────────────────────
 const d = new Date();
 document.getElementById('dateStr').textContent = d.toLocaleDateString('en-GB', { weekday:'long', day:'numeric', month:'long', year:'numeric' });
 
-// ── Stats ─────────────────────────────────────────────────────────────────
+// ── Markdown renderer ────────────────────────────────────────────────────────
+function mdToHtml(md) {
+  const lines = md.split('\n');
+  let html = '';
+  let inTable = false;
+  let tableRows = [];
+
+  function flushTable() {
+    if (!tableRows.length) return;
+    let t = '<div class="table-wrap"><table>';
+    tableRows.forEach((row, i) => {
+      const cells = row.split('|').filter((c,idx,arr) => idx > 0 && idx < arr.length - 1).map(c => c.trim());
+      if (i === 0) t += '<tr>' + cells.map(c => `<th>${c}</th>`).join('') + '</tr>';
+      else if (i === 1) return;
+      else t += '<tr>' + cells.map(c => `<td>${c}</td>`).join('') + '</tr>';
+    });
+    t += '</table></div>';
+    html += t;
+    tableRows = [];
+    inTable = false;
+  }
+
+  function inline(text) {
+    return text
+      .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+      .replace(/\*(.+?)\*/g, '<em>$1</em>');
+  }
+
+  let para = [];
+  function flushPara() {
+    if (para.length) { html += '<p>' + para.map(inline).join('<br>') + '</p>'; para = []; }
+  }
+
+  for (let i = 0; i < lines.length; i++) {
+    const line = lines[i];
+    if (line.match(/^\|/)) {
+      flushPara();
+      inTable = true;
+      tableRows.push(line);
+      continue;
+    }
+    if (inTable) flushTable();
+
+    if (!line.trim()) { flushPara(); continue; }
+    if (line.startsWith('# ')) { flushPara(); html += `<h1>${inline(line.slice(2))}</h1>`; }
+    else if (line.startsWith('## ')) { flushPara(); html += `<h2>${inline(line.slice(3))}</h2>`; }
+    else if (line.startsWith('### ')) { flushPara(); html += `<h3>${inline(line.slice(4))}</h3>`; }
+    else if (line.match(/^---+$/)) { flushPara(); html += '<hr>'; }
+    else if (line.startsWith('> ')) { flushPara(); html += `<blockquote>${inline(line.slice(2))}</blockquote>`; }
+    else if (line.startsWith('- ')) { flushPara(); html += `<p>• ${inline(line.slice(2))}</p>`; }
+    else { para.push(line); }
+  }
+  flushPara();
+  if (inTable) flushTable();
+  return html;
+}
+
+// ── State ────────────────────────────────────────────────────────────────────
+let extraClients = JSON.parse(localStorage.getItem('extraClients') || '[]');
+let openCards = {};
+let activeTabs = {};
+let openCopyPieces = {};
+let copyFilters = {};
+
 function refreshStats() {
   const all = [...CLIENTS, ...extraClients];
   const totalAngles = all.reduce((s, c) => s + (c.angles ? c.angles.length : 0), 0);
@@ -274,11 +751,7 @@ function refreshStats() {
   document.getElementById('st-copy').textContent = copy;
 }
 
-// ── Render ─────────────────────────────────────────────────────────────────
-let extraClients = JSON.parse(localStorage.getItem('extraClients') || '[]');
-let openCards = {};
-let activeTabs = {};
-
+// ── Render ───────────────────────────────────────────────────────────────────
 function statusPill(s) {
   const map = { active: ['pill-ok','Active'], research: ['pill-warn','Research'], paused: ['pill-neu','Paused'] };
   const [cls, label] = map[s] || ['pill-neu', s];
@@ -313,9 +786,7 @@ function renderClients() {
             </div>
           </div>
         </div>
-        <div class="client-right">
-          <span class="chevron ${isOpen ? 'open' : ''}">▾</span>
-        </div>
+        <div class="client-right"><span class="chevron ${isOpen ? 'open' : ''}">▾</span></div>
       </div>
       ${isOpen ? renderBody(c, id, tab) : ''}
     `;
@@ -325,23 +796,20 @@ function renderClients() {
 }
 
 function renderBody(c, id, tab) {
-  const tabs = ['overview', 'avatars', 'angles', 'archive', 'session'];
-  const tabLabels = { overview: 'Overview', avatars: 'Avatars', angles: 'Angles', archive: 'Archive', session: 'Copy Session' };
+  const tabs = ['overview', 'avatars', 'angles', 'copy', 'session'];
+  const tabLabels = { overview: 'Overview', avatars: 'Avatars', angles: 'Angles', copy: 'Copy', session: 'Copy Session' };
   const tabHtml = tabs.map(t => `<button class="btab ${tab===t?'on':''}" onclick="switchTab('${id}','${t}')">${tabLabels[t]}</button>`).join('');
-
   let panel = '';
   if (tab === 'overview') panel = renderOverview(c);
   else if (tab === 'avatars') panel = renderAvatars(c);
   else if (tab === 'angles') panel = renderAngles(c);
-  else if (tab === 'archive') panel = renderArchive(c);
+  else if (tab === 'copy') panel = renderCopy(c, id);
   else if (tab === 'session') panel = renderSession(c, id);
-
   return `
     <div class="client-body">
       <div class="body-tabs">${tabHtml}</div>
       <div class="body-panel on" id="panel-${id}">${panel}</div>
-    </div>
-  `;
+    </div>`;
 }
 
 function renderOverview(c) {
@@ -351,8 +819,7 @@ function renderOverview(c) {
       <div class="info-block"><div class="info-label">Offer</div><div class="info-val">${c.offer}</div></div>
       <div class="info-block"><div class="info-label">Primary CTA</div><div class="info-val">${c.cta || '—'}</div></div>
       ${c.vaultPath ? `<div class="info-block"><div class="info-label">Vault Path</div><div class="info-val" style="font-size:11px;font-family:monospace">${c.vaultPath}</div></div>` : ''}
-    </div>
-  `;
+    </div>`;
 }
 
 function renderAvatars(c) {
@@ -366,8 +833,7 @@ function renderAvatars(c) {
         <b>Buying trigger:</b> ${a.trigger}
         ${a.bestAngles ? `<div class="pill-row">${a.bestAngles.map(n=>`<span class="pill pill-acc">Angle ${n}</span>`).join('')}</div>` : ''}
       </div>
-    </div>
-  `).join('')}</div>`;
+    </div>`).join('')}</div>`;
 }
 
 function renderAngles(c) {
@@ -380,31 +846,62 @@ function renderAngles(c) {
       </div>
       <div class="angle-detail"><b>Avatar:</b> ${a.avatar} &nbsp;·&nbsp; <b>Driver:</b> ${a.driver}</div>
       ${a.executed && a.files ? `<div class="angle-tags">${a.files.map(f=>`<span class="pill pill-acc" style="font-size:10px">📄 ${f}</span>`).join('')}</div>` : ''}
-      <div class="angle-tags">
-        <span class="pill pill-neu">${a.awareness}</span>
-      </div>
-    </div>
-  `).join('')}</div>`;
+      <div class="angle-tags"><span class="pill pill-neu">${a.awareness}</span></div>
+    </div>`).join('')}</div>`;
 }
 
-function renderArchive(c) {
-  if (!c.archive) return `<p style="color:var(--mx);font-size:13px">No archive data yet.</p>`;
-  const total = c.archive.ads + c.archive.advertorials + c.archive.vsls;
+function renderCopy(c, id) {
+  const pieces = COPY_PIECES[c.id] || [];
+  if (!pieces.length) return `<p style="color:var(--mx);font-size:13px">No copy added yet.</p>`;
+
+  const filter = copyFilters[id] || 'all';
+  const filtered = filter === 'all' ? pieces : pieces.filter(p => p.type === filter);
+  const types = [...new Set(pieces.map(p => p.type))];
+
+  const filters = ['all', ...types].map(f =>
+    `<button class="copy-filter ${filter===f?'on':''}" onclick="setCopyFilter('${id}','${f}')">${f === 'all' ? 'All' : f.charAt(0).toUpperCase()+f.slice(1)+'s'}</button>`
+  ).join('');
+
+  const items = filtered.map(p => {
+    const isOpen = openCopyPieces[p.id];
+    const badgeCls = { ad: 'badge-ad', advertorial: 'badge-advertorial', vsl: 'badge-vsl' }[p.type] || 'badge-ad';
+    return `
+      <div class="copy-item">
+        <div class="copy-item-head" onclick="toggleCopyPiece('${p.id}','${id}')">
+          <div class="copy-item-left">
+            <span class="copy-type-badge ${badgeCls}">${p.type}</span>
+            <div>
+              <div class="copy-item-title">${p.title}</div>
+              <div class="copy-item-meta">Angle ${p.angle} &nbsp;·&nbsp; ${p.avatar} &nbsp;·&nbsp; ${p.platform}</div>
+            </div>
+          </div>
+          <div class="copy-item-right">
+            <span class="pill ${p.status === 'live' ? 'pill-ok' : 'pill-warn'}">${p.status}</span>
+            <span class="copy-chevron ${isOpen ? 'open' : ''}">▾</span>
+          </div>
+        </div>
+        ${isOpen ? `
+          <div class="copy-reader">
+            <div class="reader-meta">
+              <span class="pill pill-acc">Angle ${p.angle}</span>
+              <span class="pill pill-neu">${p.awareness}</span>
+              <span class="pill pill-neu">${p.platform}</span>
+              <span class="pill ${p.status === 'live' ? 'pill-ok' : 'pill-warn'}">${p.status}</span>
+            </div>
+            <div class="reader-content">${mdToHtml(p.content)}</div>
+          </div>` : ''}
+      </div>`;
+  }).join('');
+
   return `
-    <div class="archive-grid">
-      <div class="archive-card"><div class="archive-num">${c.archive.ads}</div><div class="archive-type">Ads</div></div>
-      <div class="archive-card"><div class="archive-num">${c.archive.advertorials}</div><div class="archive-type">Advertorials</div></div>
-      <div class="archive-card"><div class="archive-num">${c.archive.vsls}</div><div class="archive-type">VSLs</div></div>
-    </div>
-    <div style="margin-top:10px;font-size:12px;color:var(--mx)">${total} total pieces in archive</div>
-  `;
+    <div class="copy-filters">${filters}</div>
+    <div class="copy-list">${items}</div>`;
 }
 
 function renderSession(c, id) {
   const skills = ['ad copywriter', 'VSL skill', 'advertorial skill', 'method actor research'];
   const angleOptions = c.angles ? c.angles.map(a => `Angle ${a.num}: ${a.title}`) : [];
   const avatarOptions = c.avatars ? c.avatars.map(a => a.name) : [];
-
   return `
     <div class="session-box">
       <div class="session-label">Generate Copy Session Prompt</div>
@@ -427,8 +924,7 @@ function renderSession(c, id) {
         <button class="btn-sm" onclick="copyPrompt('${id}')">Copy prompt</button>
         <span class="copy-confirm" id="cc-${id}">Copied!</span>
       </div>
-    </div>
-  `;
+    </div>`;
 }
 
 function buildPrompt(c, skill, angle, avatar) {
@@ -439,18 +935,12 @@ function buildPrompt(c, skill, angle, avatar) {
   else if (angle) what = `a piece using ${angle}`;
   else if (avatar) what = `a piece targeting ${avatar}`;
   else what = '[WHAT YOU WANT — angle, avatar, format]';
-
-  return `I'm working on copy for ${c.name}.
-
-1. Read their full context from \`${vaultPath}\` — all files in that folder.
-2. Load the ${skillLine} skill.
-3. Write ${what}.
-4. When done, save the output to \`/Users/aaronpottinger/Documents/Vault/${c.vaultPath || '[path]'}/Copy Archive/\` with a descriptive filename.`;
+  return `I'm working on copy for ${c.name}.\n\n1. Read their full context from \`${vaultPath}\` — all files in that folder.\n2. Load the ${skillLine} skill.\n3. Write ${what}.\n4. When done, save the output to \`/Users/aaronpottinger/Documents/Vault/${c.vaultPath || '[path]'}/Copy Archive/\` with a descriptive filename.`;
 }
 
 function updatePrompt(id) {
   const all = [...CLIENTS, ...extraClients];
-  const c = all.find(x => (x.id || 'extra_' + all.indexOf(x)) === id) || all[0];
+  const c = all.find(x => x.id === id) || all[0];
   const skill = document.getElementById(`ss-skill-${id}`)?.value || '';
   const angle = document.getElementById(`ss-angle-${id}`)?.value || '';
   const avatar = document.getElementById(`ss-avatar-${id}`)?.value || '';
@@ -466,29 +956,31 @@ function copyPrompt(id) {
   });
 }
 
-// ── Interactions ───────────────────────────────────────────────────────────
-function toggleCard(id) {
-  openCards[id] = !openCards[id];
+// ── Interactions ─────────────────────────────────────────────────────────────
+function toggleCard(id) { openCards[id] = !openCards[id]; renderClients(); }
+function switchTab(id, tab) { activeTabs[id] = tab; renderClients(); }
+function toggleCopyPiece(pieceId, clientId) {
+  openCopyPieces[pieceId] = !openCopyPieces[pieceId];
+  const tab = activeTabs[clientId] || 'copy';
+  activeTabs[clientId] = tab;
+  renderClients();
+}
+function setCopyFilter(clientId, filter) {
+  copyFilters[clientId] = filter;
+  openCopyPieces = {};
   renderClients();
 }
 
-function switchTab(id, tab) {
-  activeTabs[id] = tab;
-  renderClients();
-}
-
-// ── Add Client ─────────────────────────────────────────────────────────────
+// ── Add Client ────────────────────────────────────────────────────────────────
 function openModal() { document.getElementById('overlay').classList.add('show'); }
 function closeModal() { document.getElementById('overlay').classList.remove('show'); }
 function closeModalOutside(e) { if (e.target === document.getElementById('overlay')) closeModal(); }
-
 function addClient() {
   const name = document.getElementById('nc-name').value.trim();
   const biz = document.getElementById('nc-biz').value.trim();
   const status = document.getElementById('nc-status').value;
   if (!name) return;
-  const newClient = { id: 'extra_' + Date.now(), name, subtitle: biz, biz, status, icon: '👤' };
-  extraClients.push(newClient);
+  extraClients.push({ id: 'extra_' + Date.now(), name, subtitle: biz, biz, status, icon: '👤' });
   localStorage.setItem('extraClients', JSON.stringify(extraClients));
   closeModal();
   document.getElementById('nc-name').value = '';
@@ -496,7 +988,6 @@ function addClient() {
   renderClients();
 }
 
-// ── Init ───────────────────────────────────────────────────────────────────
 renderClients();
 </script>
 </body>
