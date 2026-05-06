@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Client Dashboard</title>
+<meta name="theme-color" id="tc" content="#f7f7f5">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+@keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+@keyframes slideDown{from{opacity:0;max-height:0}to{opacity:1;max-height:2000px}}
+
+.lt{--bg:#f7f7f5;--sf:#ededea;--sf2:#e4e4e0;--tx:#111;--mx:#6b7280;--bd:rgba(0,0,0,.08);--bd2:rgba(0,0,0,.13);--acc:#5b4fcf;--acc-bg:rgba(91,79,207,.1);--ok:#1a7a4a;--ok-bg:rgba(26,122,74,.1);--warn:#b45309;--warn-bg:rgba(180,83,9,.1);--red:#c0392b;--red-bg:rgba(192,57,43,.1)}
+.dk{--bg:#141414;--sf:#1c1c1c;--sf2:#242424;--tx:#f0f0f0;--mx:#777;--bd:rgba(255,255,255,.07);--bd2:rgba(255,255,255,.13);--acc:#a78bfa;--acc-bg:rgba(167,139,250,.12);--ok:#34d399;--ok-bg:rgba(52,211,153,.1);--warn:#fbbf24;--warn-bg:rgba(251,191,36,.1);--red:#ff8a80;--red-bg:rgba(255,138,128,.1)}
+
+#W{min-height:100vh;background:var(--bg);color:var(--tx);transition:background .18s,color .18s}
+.wrap{max-width:960px;margin:0 auto;padding:24px 16px 80px}
+
+/* Header */
+.hdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:28px}
+.hdr-left h1{font-size:20px;font-weight:600;letter-spacing:-.3px}
+.hdr-left p{font-size:13px;color:var(--mx);margin-top:2px}
+.hdr-right{display:flex;gap:8px;align-items:center}
+
+/* Buttons */
+.btn-icon{padding:6px 12px;border-radius:8px;border:1px solid var(--bd2);background:transparent;color:var(--mx);font-size:12px;cursor:pointer;transition:background .12s}
+.btn-icon:hover{background:var(--sf)}
+.btn-pri{padding:8px 16px;border-radius:8px;border:none;background:var(--tx);color:var(--bg);font-size:13px;font-weight:500;cursor:pointer;transition:opacity .12s}
+.btn-pri:hover{opacity:.82}
+.btn-sm{padding:4px 10px;border-radius:6px;border:1px solid var(--bd2);background:transparent;color:var(--mx);font-size:11px;cursor:pointer;transition:background .12s}
+.btn-sm:hover{background:var(--sf)}
+
+/* Stats row */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:24px}
+@media(max-width:600px){.stats{grid-template-columns:1fr 1fr}}
+.stat-card{background:var(--sf);border-radius:12px;padding:14px 16px}
+.stat-label{font-size:11px;color:var(--mx);text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px}
+.stat-val{font-size:24px;font-weight:600;letter-spacing:-.5px}
+.stat-sub{font-size:11px;color:var(--mx);margin-top:2px}
+
+/* Section */
+.section-hdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.section-title{font-size:13px;font-weight:600;color:var(--mx);text-transform:uppercase;letter-spacing:.5px}
+
+/* Client cards */
+.clients-grid{display:grid;gap:12px}
+.client-card{background:var(--bg);border:1px solid var(--bd);border-radius:14px;overflow:hidden;animation:fadeIn .2s ease}
+.client-head{display:flex;align-items:center;justify-content:space-between;padding:16px 18px;cursor:pointer;user-select:none}
+.client-head:hover .client-name{color:var(--acc)}
+.client-meta{display:flex;align-items:center;gap:10px}
+.client-avatar-icon{width:38px;height:38px;border-radius:10px;background:var(--acc-bg);display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0}
+.client-name{font-size:15px;font-weight:600;transition:color .12s}
+.client-subtitle{font-size:12px;color:var(--mx);margin-top:2px}
+.client-right{display:flex;align-items:center;gap:8px}
+.chevron{color:var(--mx);font-size:12px;transition:transform .2s}
+.chevron.open{transform:rotate(180deg)}
+
+/* Pills */
+.pill-row{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.pill{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:999px;font-size:11px;font-weight:500}
+.pill-acc{background:var(--acc-bg);color:var(--acc)}
+.pill-ok{background:var(--ok-bg);color:var(--ok)}
+.pill-warn{background:var(--warn-bg);color:var(--warn)}
+.pill-red{background:var(--red-bg);color:var(--red)}
+.pill-neu{background:var(--sf2);color:var(--mx)}
+
+/* Client body */
+.client-body{border-top:1px solid var(--bd);animation:fadeIn .18s ease}
+.body-tabs{display:flex;gap:2px;padding:12px 18px 0;border-bottom:1px solid var(--bd)}
+.btab{padding:6px 12px;border:none;background:transparent;border-radius:8px 8px 0 0;font-size:12px;color:var(--mx);cursor:pointer;font-family:inherit}
+.btab.on{background:var(--sf);color:var(--tx);font-weight:500}
+.body-panel{padding:16px 18px;display:none}
+.body-panel.on{display:block}
+
+/* Info grid */
+.info-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+@media(max-width:500px){.info-grid{grid-template-columns:1fr}}
+.info-block{background:var(--sf);border-radius:10px;padding:12px 14px}
+.info-label{font-size:10px;color:var(--mx);text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px}
+.info-val{font-size:13px;font-weight:500;line-height:1.4}
+
+/* Avatars */
+.avatar-list{display:grid;gap:8px;margin-bottom:14px}
+.avatar-item{background:var(--sf);border-radius:10px;padding:12px 14px}
+.avatar-name{font-size:13px;font-weight:600;margin-bottom:4px}
+.avatar-detail{font-size:12px;color:var(--mx);line-height:1.5}
+
+/* Angles */
+.angle-list{display:grid;gap:8px}
+.angle-item{background:var(--sf);border-radius:10px;padding:12px 14px}
+.angle-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;margin-bottom:6px}
+.angle-title{font-size:13px;font-weight:600;line-height:1.3}
+.angle-detail{font-size:12px;color:var(--mx);line-height:1.5}
+.angle-tags{display:flex;gap:5px;flex-wrap:wrap;margin-top:8px}
+
+/* Copy session starter */
+.session-box{background:var(--sf);border-radius:10px;padding:16px}
+.session-label{font-size:11px;color:var(--mx);text-transform:uppercase;letter-spacing:.5px;margin-bottom:10px}
+.prompt-output{background:var(--bg);border:1px solid var(--bd2);border-radius:8px;padding:12px 14px;font-size:12px;line-height:1.7;color:var(--tx);font-family:inherit;white-space:pre-wrap;word-break:break-word;margin-bottom:10px}
+.copy-confirm{font-size:11px;color:var(--ok);margin-left:8px;opacity:0;transition:opacity .2s}
+.copy-confirm.show{opacity:1}
+.session-controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.sel{background:var(--sf2);color:var(--tx);border:1px solid var(--bd2);border-radius:7px;padding:5px 10px;font-size:12px;font-family:inherit;cursor:pointer}
+
+/* Archive */
+.archive-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+@media(max-width:500px){.archive-grid{grid-template-columns:1fr}}
+.archive-card{background:var(--sf);border-radius:10px;padding:12px 14px;text-align:center}
+.archive-num{font-size:28px;font-weight:600;letter-spacing:-.5px;margin-bottom:2px}
+.archive-type{font-size:11px;color:var(--mx)}
+
+/* Add client modal */
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.4);display:flex;align-items:center;justify-content:center;z-index:100;padding:16px;opacity:0;pointer-events:none;transition:opacity .18s}
+.overlay.show{opacity:1;pointer-events:all}
+.modal{background:var(--bg);border:1px solid var(--bd2);border-radius:16px;padding:24px;width:100%;max-width:460px;animation:fadeIn .2s ease}
+.modal h2{font-size:16px;font-weight:600;margin-bottom:16px}
+.form-group{margin-bottom:12px}
+.form-label{font-size:12px;color:var(--mx);margin-bottom:5px;display:block}
+.inp{background:var(--sf);color:var(--tx);border:1px solid var(--bd2);border-radius:8px;padding:8px 12px;font-size:13px;width:100%;font-family:inherit}
+.inp:focus{border-color:var(--acc);outline:none}
+.modal-footer{display:flex;gap:8px;justify-content:flex-end;margin-top:16px}
+</style>
+</head>
+<body>
+<div id="W" class="lt">
+<div class="wrap">
+
+  <!-- Header -->
+  <div class="hdr">
+    <div class="hdr-left">
+      <h1>Client Dashboard</h1>
+      <p id="dateStr"></p>
+    </div>
+    <div class="hdr-right">
+      <button class="btn-icon" onclick="toggleTheme()">◐ Theme</button>
+      <button class="btn-pri" onclick="openModal()">+ Add Client</button>
+    </div>
+  </div>
+
+  <!-- Stats -->
+  <div class="stats">
+    <div class="stat-card">
+      <div class="stat-label">Clients</div>
+      <div class="stat-val" id="st-clients">0</div>
+      <div class="stat-sub">active</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Angles</div>
+      <div class="stat-val" id="st-angles">0</div>
+      <div class="stat-sub">across all clients</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Executed</div>
+      <div class="stat-val" id="st-executed">0</div>
+      <div class="stat-sub">angles with copy</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Copy Pieces</div>
+      <div class="stat-val" id="st-copy">0</div>
+      <div class="stat-sub">ads · vsls · advertorials</div>
+    </div>
+  </div>
+
+  <!-- Clients -->
+  <div class="section-hdr">
+    <span class="section-title">Clients</span>
+  </div>
+  <div class="clients-grid" id="clientsGrid"></div>
+
+</div>
+</div>
+
+<!-- Add Client Modal -->
+<div class="overlay" id="overlay" onclick="closeModalOutside(event)">
+  <div class="modal">
+    <h2>Add New Client</h2>
+    <div class="form-group">
+      <label class="form-label">Client Name</label>
+      <input class="inp" id="nc-name" placeholder="e.g. Jane Smith — Coaching" />
+    </div>
+    <div class="form-group">
+      <label class="form-label">Business / Offer</label>
+      <input class="inp" id="nc-biz" placeholder="e.g. 1:1 health coaching for busy professionals" />
+    </div>
+    <div class="form-group">
+      <label class="form-label">Status</label>
+      <select class="inp" id="nc-status">
+        <option value="active">Active</option>
+        <option value="research">Research phase</option>
+        <option value="paused">Paused</option>
+      </select>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-icon" onclick="closeModal()">Cancel</button>
+      <button class="btn-pri" onclick="addClient()">Add Client</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ── Data ───────────────────────────────────────────────────────────────────
+const CLIENTS = [
+  {
+    id: 'ruth',
+    name: 'Ruth Pottinger',
+    subtitle: 'Naturopath & NAET Allergy Elimination Practitioner',
+    icon: '🌿',
+    status: 'active',
+    offer: 'Free 30-min Health Review → in-person allergy elimination treatments. No drugs, no injections — nervous system reset via acupressure.',
+    cta: 'Book a free 30-minute Health Review call',
+    vaultPath: 'Clients/Ruth Pottinger - NAET',
+    avatars: [
+      {
+        name: 'Avatar 1 — The Eczema Sufferer Who\'s Tried Everything',
+        age: '35–65, skews female',
+        awareness: 'Solution Aware / Problem Aware',
+        trigger: 'Testimonial from someone with their exact condition who also failed conventional medicine',
+        aspiration: 'The version of themselves before the eczema — comfortable in their skin, sleeping through the night',
+        bestAngles: [3, 1]
+      },
+      {
+        name: 'Avatar 2 — The Multi-Food Allergy Prisoner',
+        age: '25–50, mixed gender, female skew',
+        awareness: 'Problem Aware to Solution Aware',
+        trigger: 'Reading a post from someone with same sensitivities who can now eat freely',
+        aspiration: 'The person who can eat at a restaurant without interrogating the waiter',
+        bestAngles: [4, 6]
+      },
+      {
+        name: 'Avatar 3 — The Reluctant Sceptic',
+        age: '55–75, mixed gender',
+        awareness: 'Problem Aware',
+        trigger: 'Personal referral from someone they trust; testimonial from demographically similar sceptic',
+        aspiration: 'Eat without anxiety, socialise freely, not read labels in restaurants',
+        bestAngles: [7, 5]
+      }
+    ],
+    angles: [
+      { num: 1, title: 'The NHS Said Nothing Was Wrong', avatar: 'Avatar 1 + 2', awareness: 'Problem Aware', driver: 'Anger and relief', executed: false },
+      { num: 2, title: 'Your Nervous System Has a Bug — Here\'s How to Reboot It', avatar: 'Avatar 2', awareness: 'Solution Aware', driver: 'Curiosity and hope', executed: false },
+      { num: 3, title: 'I Scratched Until I Bled. Then This Happened.', avatar: 'Avatar 1', awareness: 'Problem Aware', driver: 'Shared suffering → hope', executed: true, files: ['FB-Angle3-Eczema-Avatar1', 'Advertorial-Angle3-Eczema-Avatar1'] },
+      { num: 4, title: 'I Was Told I\'d Have to Avoid Gluten Forever. I Don\'t Anymore.', avatar: 'Avatar 2', awareness: 'Solution Aware → Product Aware', driver: 'Hope and disbelief', executed: false },
+      { num: 5, title: 'Ruth\'s Story — She Was the Patient First', avatar: 'All avatars', awareness: 'Problem Aware', driver: 'Trust', executed: true, files: ['Advertorial-Angle5-RuthsStory-AllAvatars'] },
+      { num: 6, title: 'What Would You Eat If Food Wasn\'t Something to Fear?', avatar: 'Avatar 2', awareness: 'Problem Aware', driver: 'Identity and grief', executed: true, files: ['FB-Angle6-FoodAllergies-Avatar2'] },
+      { num: 7, title: 'The Sceptic Who Persevered (And Is Glad He Did)', avatar: 'Avatar 3', awareness: 'Problem Aware', driver: 'Credibility through similarity', executed: false }
+    ],
+    archive: { ads: 3, advertorials: 2, vsls: 0 }
+  }
+];
+
+// ── Theme ──────────────────────────────────────────────────────────────────
+let dark = localStorage.getItem('theme') === 'dk';
+function applyTheme() {
+  document.getElementById('W').className = dark ? 'dk' : 'lt';
+  document.getElementById('tc').content = dark ? '#141414' : '#f7f7f5';
+}
+function toggleTheme() { dark = !dark; localStorage.setItem('theme', dark ? 'dk' : 'lt'); applyTheme(); }
+applyTheme();
+
+// ── Date ──────────────────────────────────────────────────────────────────
+const d = new Date();
+document.getElementById('dateStr').textContent = d.toLocaleDateString('en-GB', { weekday:'long', day:'numeric', month:'long', year:'numeric' });
+
+// ── Stats ─────────────────────────────────────────────────────────────────
+function refreshStats() {
+  const all = [...CLIENTS, ...extraClients];
+  const totalAngles = all.reduce((s, c) => s + (c.angles ? c.angles.length : 0), 0);
+  const executed = all.reduce((s, c) => s + (c.angles ? c.angles.filter(a => a.executed).length : 0), 0);
+  const copy = all.reduce((s, c) => c.archive ? s + c.archive.ads + c.archive.advertorials + c.archive.vsls : s, 0);
+  document.getElementById('st-clients').textContent = all.length;
+  document.getElementById('st-angles').textContent = totalAngles;
+  document.getElementById('st-executed').textContent = executed;
+  document.getElementById('st-copy').textContent = copy;
+}
+
+// ── Render ─────────────────────────────────────────────────────────────────
+let extraClients = JSON.parse(localStorage.getItem('extraClients') || '[]');
+let openCards = {};
+let activeTabs = {};
+
+function statusPill(s) {
+  const map = { active: ['pill-ok','Active'], research: ['pill-warn','Research'], paused: ['pill-neu','Paused'] };
+  const [cls, label] = map[s] || ['pill-neu', s];
+  return `<span class="pill ${cls}">${label}</span>`;
+}
+
+function renderClients() {
+  const all = [...CLIENTS, ...extraClients];
+  const grid = document.getElementById('clientsGrid');
+  grid.innerHTML = '';
+  all.forEach((c, i) => {
+    const id = c.id || 'extra_' + i;
+    const isOpen = openCards[id];
+    const tab = activeTabs[id] || 'overview';
+    const execCount = c.angles ? c.angles.filter(a => a.executed).length : 0;
+    const totalAngles = c.angles ? c.angles.length : 0;
+    const copyCount = c.archive ? c.archive.ads + c.archive.advertorials + c.archive.vsls : 0;
+
+    const card = document.createElement('div');
+    card.className = 'client-card';
+    card.innerHTML = `
+      <div class="client-head" onclick="toggleCard('${id}')">
+        <div class="client-meta">
+          <div class="client-avatar-icon">${c.icon || '👤'}</div>
+          <div>
+            <div class="client-name">${c.name}</div>
+            <div class="client-subtitle">${c.subtitle || c.biz || ''}</div>
+            <div class="pill-row">
+              ${statusPill(c.status)}
+              ${totalAngles ? `<span class="pill pill-acc">${execCount}/${totalAngles} angles executed</span>` : ''}
+              ${copyCount ? `<span class="pill pill-neu">${copyCount} copy pieces</span>` : ''}
+            </div>
+          </div>
+        </div>
+        <div class="client-right">
+          <span class="chevron ${isOpen ? 'open' : ''}">▾</span>
+        </div>
+      </div>
+      ${isOpen ? renderBody(c, id, tab) : ''}
+    `;
+    grid.appendChild(card);
+  });
+  refreshStats();
+}
+
+function renderBody(c, id, tab) {
+  const tabs = ['overview', 'avatars', 'angles', 'archive', 'session'];
+  const tabLabels = { overview: 'Overview', avatars: 'Avatars', angles: 'Angles', archive: 'Archive', session: 'Copy Session' };
+  const tabHtml = tabs.map(t => `<button class="btab ${tab===t?'on':''}" onclick="switchTab('${id}','${t}')">${tabLabels[t]}</button>`).join('');
+
+  let panel = '';
+  if (tab === 'overview') panel = renderOverview(c);
+  else if (tab === 'avatars') panel = renderAvatars(c);
+  else if (tab === 'angles') panel = renderAngles(c);
+  else if (tab === 'archive') panel = renderArchive(c);
+  else if (tab === 'session') panel = renderSession(c, id);
+
+  return `
+    <div class="client-body">
+      <div class="body-tabs">${tabHtml}</div>
+      <div class="body-panel on" id="panel-${id}">${panel}</div>
+    </div>
+  `;
+}
+
+function renderOverview(c) {
+  if (!c.offer) return `<p style="color:var(--mx);font-size:13px">No overview added yet.</p>`;
+  return `
+    <div class="info-grid">
+      <div class="info-block"><div class="info-label">Offer</div><div class="info-val">${c.offer}</div></div>
+      <div class="info-block"><div class="info-label">Primary CTA</div><div class="info-val">${c.cta || '—'}</div></div>
+      ${c.vaultPath ? `<div class="info-block"><div class="info-label">Vault Path</div><div class="info-val" style="font-size:11px;font-family:monospace">${c.vaultPath}</div></div>` : ''}
+    </div>
+  `;
+}
+
+function renderAvatars(c) {
+  if (!c.avatars || !c.avatars.length) return `<p style="color:var(--mx);font-size:13px">No avatars defined yet.</p>`;
+  return `<div class="avatar-list">${c.avatars.map(a => `
+    <div class="avatar-item">
+      <div class="avatar-name">${a.name}</div>
+      <div class="avatar-detail">
+        <b>Age:</b> ${a.age} &nbsp;·&nbsp; <b>Awareness:</b> ${a.awareness}<br>
+        <b>Aspiration:</b> ${a.aspiration}<br>
+        <b>Buying trigger:</b> ${a.trigger}
+        ${a.bestAngles ? `<div class="pill-row">${a.bestAngles.map(n=>`<span class="pill pill-acc">Angle ${n}</span>`).join('')}</div>` : ''}
+      </div>
+    </div>
+  `).join('')}</div>`;
+}
+
+function renderAngles(c) {
+  if (!c.angles || !c.angles.length) return `<p style="color:var(--mx);font-size:13px">No angles added yet.</p>`;
+  return `<div class="angle-list">${c.angles.map(a => `
+    <div class="angle-item">
+      <div class="angle-top">
+        <div class="angle-title">Angle ${a.num}: ${a.title}</div>
+        <span class="pill ${a.executed ? 'pill-ok' : 'pill-neu'}" style="flex-shrink:0">${a.executed ? '✓ Executed' : 'Pending'}</span>
+      </div>
+      <div class="angle-detail"><b>Avatar:</b> ${a.avatar} &nbsp;·&nbsp; <b>Driver:</b> ${a.driver}</div>
+      ${a.executed && a.files ? `<div class="angle-tags">${a.files.map(f=>`<span class="pill pill-acc" style="font-size:10px">📄 ${f}</span>`).join('')}</div>` : ''}
+      <div class="angle-tags">
+        <span class="pill pill-neu">${a.awareness}</span>
+      </div>
+    </div>
+  `).join('')}</div>`;
+}
+
+function renderArchive(c) {
+  if (!c.archive) return `<p style="color:var(--mx);font-size:13px">No archive data yet.</p>`;
+  const total = c.archive.ads + c.archive.advertorials + c.archive.vsls;
+  return `
+    <div class="archive-grid">
+      <div class="archive-card"><div class="archive-num">${c.archive.ads}</div><div class="archive-type">Ads</div></div>
+      <div class="archive-card"><div class="archive-num">${c.archive.advertorials}</div><div class="archive-type">Advertorials</div></div>
+      <div class="archive-card"><div class="archive-num">${c.archive.vsls}</div><div class="archive-type">VSLs</div></div>
+    </div>
+    <div style="margin-top:10px;font-size:12px;color:var(--mx)">${total} total pieces in archive</div>
+  `;
+}
+
+function renderSession(c, id) {
+  const skills = ['ad copywriter', 'VSL skill', 'advertorial skill', 'method actor research'];
+  const angleOptions = c.angles ? c.angles.map(a => `Angle ${a.num}: ${a.title}`) : [];
+  const avatarOptions = c.avatars ? c.avatars.map(a => a.name) : [];
+
+  return `
+    <div class="session-box">
+      <div class="session-label">Generate Copy Session Prompt</div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px">
+        <select class="sel" id="ss-skill-${id}" onchange="updatePrompt('${id}')">
+          <option value="">— Select skill —</option>
+          ${skills.map(s=>`<option value="${s}">${s}</option>`).join('')}
+        </select>
+        ${angleOptions.length ? `<select class="sel" id="ss-angle-${id}" onchange="updatePrompt('${id}')">
+          <option value="">— Select angle —</option>
+          ${angleOptions.map(a=>`<option value="${a}">${a}</option>`).join('')}
+        </select>` : ''}
+        ${avatarOptions.length ? `<select class="sel" id="ss-avatar-${id}" onchange="updatePrompt('${id}')">
+          <option value="">— Select avatar —</option>
+          ${avatarOptions.map(a=>`<option value="${a}">${a}</option>`).join('')}
+        </select>` : ''}
+      </div>
+      <div class="prompt-output" id="prompt-${id}">${buildPrompt(c, '', '', '')}</div>
+      <div class="session-controls">
+        <button class="btn-sm" onclick="copyPrompt('${id}')">Copy prompt</button>
+        <span class="copy-confirm" id="cc-${id}">Copied!</span>
+      </div>
+    </div>
+  `;
+}
+
+function buildPrompt(c, skill, angle, avatar) {
+  const vaultPath = c.vaultPath ? `/Users/aaronpottinger/Documents/Vault/${c.vaultPath}/_context/` : '[vault path]';
+  const skillLine = skill || '[SKILL NAME]';
+  let what = '';
+  if (angle && avatar) what = `a piece using ${angle} targeting ${avatar}`;
+  else if (angle) what = `a piece using ${angle}`;
+  else if (avatar) what = `a piece targeting ${avatar}`;
+  else what = '[WHAT YOU WANT — angle, avatar, format]';
+
+  return `I'm working on copy for ${c.name}.
+
+1. Read their full context from \`${vaultPath}\` — all files in that folder.
+2. Load the ${skillLine} skill.
+3. Write ${what}.
+4. When done, save the output to \`/Users/aaronpottinger/Documents/Vault/${c.vaultPath || '[path]'}/Copy Archive/\` with a descriptive filename.`;
+}
+
+function updatePrompt(id) {
+  const all = [...CLIENTS, ...extraClients];
+  const c = all.find(x => (x.id || 'extra_' + all.indexOf(x)) === id) || all[0];
+  const skill = document.getElementById(`ss-skill-${id}`)?.value || '';
+  const angle = document.getElementById(`ss-angle-${id}`)?.value || '';
+  const avatar = document.getElementById(`ss-avatar-${id}`)?.value || '';
+  document.getElementById(`prompt-${id}`).textContent = buildPrompt(c, skill, angle, avatar);
+}
+
+function copyPrompt(id) {
+  const text = document.getElementById(`prompt-${id}`).textContent;
+  navigator.clipboard.writeText(text).then(() => {
+    const el = document.getElementById(`cc-${id}`);
+    el.classList.add('show');
+    setTimeout(() => el.classList.remove('show'), 2000);
+  });
+}
+
+// ── Interactions ───────────────────────────────────────────────────────────
+function toggleCard(id) {
+  openCards[id] = !openCards[id];
+  renderClients();
+}
+
+function switchTab(id, tab) {
+  activeTabs[id] = tab;
+  renderClients();
+}
+
+// ── Add Client ─────────────────────────────────────────────────────────────
+function openModal() { document.getElementById('overlay').classList.add('show'); }
+function closeModal() { document.getElementById('overlay').classList.remove('show'); }
+function closeModalOutside(e) { if (e.target === document.getElementById('overlay')) closeModal(); }
+
+function addClient() {
+  const name = document.getElementById('nc-name').value.trim();
+  const biz = document.getElementById('nc-biz').value.trim();
+  const status = document.getElementById('nc-status').value;
+  if (!name) return;
+  const newClient = { id: 'extra_' + Date.now(), name, subtitle: biz, biz, status, icon: '👤' };
+  extraClients.push(newClient);
+  localStorage.setItem('extraClients', JSON.stringify(extraClients));
+  closeModal();
+  document.getElementById('nc-name').value = '';
+  document.getElementById('nc-biz').value = '';
+  renderClients();
+}
+
+// ── Init ───────────────────────────────────────────────────────────────────
+renderClients();
+</script>
+</body>
+</html>
