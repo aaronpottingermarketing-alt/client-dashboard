@@ -1,0 +1,13 @@
+{
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "Content-Security-Policy",
+          "value": "frame-ancestors 'self' https://ap-agency.vercel.app https://ap-agency-aaronpottingermarketing-9143s-projects.vercel.app"
+        }
+      ]
+    }
+  ]
+}
