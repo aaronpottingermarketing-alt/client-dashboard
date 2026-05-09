@@ -179,7 +179,46 @@ html,body{height:100%;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',He
 </div>
 
 <script>
-// ── Copy content ────────────────────────────────────────────────────────────
+// ╔══════════════════════════════════════════════════════════════════════════════╗
+// ║  DATA — EDIT HERE                                                            ║
+// ║  Everything in this section is your content. The app code starts below.      ║
+// ╚══════════════════════════════════════════════════════════════════════════════╝
+
+// ── CLIENTS ─────────────────────────────────────────────────────────────────────
+// To add a client: duplicate an existing object in the array below and update
+// id, name, subtitle, icon, status, offer, cta, vaultPath, avatars, angles, archive.
+const CLIENTS = [
+  {
+    id: 'ruth',
+    name: 'Ruth Pottinger',
+    subtitle: 'Naturopath & NAET Allergy Elimination Practitioner',
+    icon: '🌿',
+    status: 'active',
+    offer: 'Free 30-min Health Review → in-person allergy elimination treatments. No drugs, no injections — nervous system reset via acupressure.',
+    cta: 'Book a free 30-minute Health Review call',
+    vaultPath: 'Clients/Ruth Pottinger - NAET',
+    avatars: [
+      { name: 'Avatar 1 — The Eczema Sufferer Who\'s Tried Everything', age: '35–65, skews female', awareness: 'Solution Aware / Problem Aware', trigger: 'Testimonial from someone with their exact condition who also failed conventional medicine', aspiration: 'The version of themselves before the eczema — comfortable in their skin, sleeping through the night', bestAngles: [3, 1] },
+      { name: 'Avatar 2 — The Multi-Food Allergy Prisoner', age: '25–50, mixed gender, female skew', awareness: 'Problem Aware to Solution Aware', trigger: 'Reading a post from someone with same sensitivities who can now eat freely', aspiration: 'The person who can eat at a restaurant without interrogating the waiter', bestAngles: [4, 6] },
+      { name: 'Avatar 3 — The Reluctant Sceptic', age: '55–75, mixed gender', awareness: 'Problem Aware', trigger: 'Personal referral from someone they trust; testimonial from demographically similar sceptic', aspiration: 'Eat without anxiety, socialise freely, not read labels in restaurants', bestAngles: [7, 5] }
+    ],
+    angles: [
+      { num: 1, title: 'The NHS Said Nothing Was Wrong', avatar: 'Avatar 1 + 2', awareness: 'Problem Aware', driver: 'Anger and relief', executed: false },
+      { num: 2, title: 'Your Nervous System Has a Bug — Here\'s How to Reboot It', avatar: 'Avatar 2', awareness: 'Solution Aware', driver: 'Curiosity and hope', executed: false },
+      { num: 3, title: 'I Scratched Until I Bled. Then This Happened.', avatar: 'Avatar 1', awareness: 'Problem Aware', driver: 'Shared suffering → hope', executed: true, files: ['Ad 001', 'FB-Angle3-Eczema-Avatar1', 'Advertorial-Angle3-Eczema-Avatar1'] },
+      { num: 4, title: 'I Was Told I\'d Have to Avoid Gluten Forever. I Don\'t Anymore.', avatar: 'Avatar 2', awareness: 'Solution Aware → Product Aware', driver: 'Hope and disbelief', executed: false },
+      { num: 5, title: 'Ruth\'s Story — She Was the Patient First', avatar: 'All avatars', awareness: 'Problem Aware', driver: 'Trust', executed: true, files: ['Advertorial-Angle5-RuthsStory-AllAvatars'] },
+      { num: 6, title: 'What Would You Eat If Food Wasn\'t Something to Fear?', avatar: 'Avatar 2', awareness: 'Problem Aware', driver: 'Identity and grief', executed: true, files: ['FB-Angle6-FoodAllergies-Avatar2'] },
+      { num: 7, title: 'The Sceptic Who Persevered (And Is Glad He Did)', avatar: 'Avatar 3', awareness: 'Problem Aware', driver: 'Credibility through similarity', executed: false }
+    ],
+    archive: { ads: 3, advertorials: 2, vsls: 0 }
+  }
+];
+
+// ── COPY ARCHIVE ───────────────────────────────────────────────────────────────
+// To add a copy piece: duplicate an existing entry in the array below and update
+// id, type (ad/advertorial/vsl), title, angle, avatar, platform, status,
+// awareness, and content (Markdown is supported in the content field).
 
 const COPY_PIECES = {
   ruth: [
@@ -635,34 +674,10 @@ That conversation starts with a free call. No obligation, no pressure.
   ]
 };
 
-// ── Client data ─────────────────────────────────────────────────────────────
-const CLIENTS = [
-  {
-    id: 'ruth',
-    name: 'Ruth Pottinger',
-    subtitle: 'Naturopath & NAET Allergy Elimination Practitioner',
-    icon: '🌿',
-    status: 'active',
-    offer: 'Free 30-min Health Review → in-person allergy elimination treatments. No drugs, no injections — nervous system reset via acupressure.',
-    cta: 'Book a free 30-minute Health Review call',
-    vaultPath: 'Clients/Ruth Pottinger - NAET',
-    avatars: [
-      { name: 'Avatar 1 — The Eczema Sufferer Who\'s Tried Everything', age: '35–65, skews female', awareness: 'Solution Aware / Problem Aware', trigger: 'Testimonial from someone with their exact condition who also failed conventional medicine', aspiration: 'The version of themselves before the eczema — comfortable in their skin, sleeping through the night', bestAngles: [3, 1] },
-      { name: 'Avatar 2 — The Multi-Food Allergy Prisoner', age: '25–50, mixed gender, female skew', awareness: 'Problem Aware to Solution Aware', trigger: 'Reading a post from someone with same sensitivities who can now eat freely', aspiration: 'The person who can eat at a restaurant without interrogating the waiter', bestAngles: [4, 6] },
-      { name: 'Avatar 3 — The Reluctant Sceptic', age: '55–75, mixed gender', awareness: 'Problem Aware', trigger: 'Personal referral from someone they trust; testimonial from demographically similar sceptic', aspiration: 'Eat without anxiety, socialise freely, not read labels in restaurants', bestAngles: [7, 5] }
-    ],
-    angles: [
-      { num: 1, title: 'The NHS Said Nothing Was Wrong', avatar: 'Avatar 1 + 2', awareness: 'Problem Aware', driver: 'Anger and relief', executed: false },
-      { num: 2, title: 'Your Nervous System Has a Bug — Here\'s How to Reboot It', avatar: 'Avatar 2', awareness: 'Solution Aware', driver: 'Curiosity and hope', executed: false },
-      { num: 3, title: 'I Scratched Until I Bled. Then This Happened.', avatar: 'Avatar 1', awareness: 'Problem Aware', driver: 'Shared suffering → hope', executed: true, files: ['Ad 001', 'FB-Angle3-Eczema-Avatar1', 'Advertorial-Angle3-Eczema-Avatar1'] },
-      { num: 4, title: 'I Was Told I\'d Have to Avoid Gluten Forever. I Don\'t Anymore.', avatar: 'Avatar 2', awareness: 'Solution Aware → Product Aware', driver: 'Hope and disbelief', executed: false },
-      { num: 5, title: 'Ruth\'s Story — She Was the Patient First', avatar: 'All avatars', awareness: 'Problem Aware', driver: 'Trust', executed: true, files: ['Advertorial-Angle5-RuthsStory-AllAvatars'] },
-      { num: 6, title: 'What Would You Eat If Food Wasn\'t Something to Fear?', avatar: 'Avatar 2', awareness: 'Problem Aware', driver: 'Identity and grief', executed: true, files: ['FB-Angle6-FoodAllergies-Avatar2'] },
-      { num: 7, title: 'The Sceptic Who Persevered (And Is Glad He Did)', avatar: 'Avatar 3', awareness: 'Problem Aware', driver: 'Credibility through similarity', executed: false }
-    ],
-    archive: { ads: 3, advertorials: 2, vsls: 0 }
-  }
-];
+
+// ╔══════════════════════════════════════════════════════════════════════════════╗
+// ║  APP CODE — do not edit below this line                                      ║
+// ╚══════════════════════════════════════════════════════════════════════════════╝
 
 // ── Theme ────────────────────────────────────────────────────────────────────
 let dark = localStorage.getItem('theme') === 'dk';
